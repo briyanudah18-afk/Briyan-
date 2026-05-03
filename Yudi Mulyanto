@@ -1,0 +1,49 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class SawitGame : MonoBehaviour
+{
+    public int uang = 100;
+    public int jumlahSawit = 0;
+
+    public float waktuTumbuh = 5f; // waktu tumbuh (detik)
+    private bool sedangTumbuh = false;
+
+    public Text uangText;
+    public Text sawitText;
+    public Text statusText;
+
+    void Start()
+    {
+        UpdateUI();
+    }
+
+    void UpdateUI()
+    {
+        uangText.text = "Uang: " + uang;
+        sawitText.text = "Sawit: " + jumlahSawit;
+    }
+
+    // Tombol TANAM
+    public void TanamSawit()
+    {
+        if (uang >= 10 && !sedangTumbuh)
+        {
+            uang -= 10;
+            statusText.text = "Menanam...";
+            UpdateUI();
+            StartCoroutine(Tumbuh());
+        }
+        else
+        {
+            statusText.text = "Uang kurang / masih tumbuh!";
+        }
+    }
+
+    // Proses tumbuh
+    System.Collections.IEnumerator Tumbuh()
+    {
+        sedangTumbuh = true;
+        yield return new WaitForSeconds(waktuTumbuh);
+        jumlahSawit += 1;
+        statusText.text = "Saw
